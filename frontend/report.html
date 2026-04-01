@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Report Item – FindIt Portal</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="logo-icon">🔍</div>
+    FindIt Portal
+  </a>
+  <ul>
+    <li><a href="index.html">Browse</a></li>
+    <li><a href="report.html" class="active">Report Item</a></li>
+    <li><a href="analytics.html">Analytics</a></li>
+  </ul>
+</nav>
+
+<div class="form-page">
+  <div class="form-header">
+    <h1>Report an Item</h1>
+    <p>Fill in the details below. Adding a photo greatly improves recovery chances.</p>
+  </div>
+
+  <div class="form-card">
+    <form id="reportForm" novalidate>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Item Type *</label>
+          <select id="type" name="type" required>
+            <option value="Lost">🔴 Lost</option>
+            <option value="Found">🟢 Found</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Item Title *</label>
+          <input id="title" name="title" type="text" placeholder="e.g. Blue Backpack" required/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Description *</label>
+        <textarea id="description" name="description" placeholder="Describe the item — color, brand, size, any unique marks..." required></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Location *</label>
+          <input id="location" name="location" type="text" placeholder="e.g. Library, Block A" required/>
+        </div>
+        <div class="form-group">
+          <label>Contact Info *</label>
+          <input id="contact" name="contact" type="text" placeholder="Phone or email" required/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Item Photo (optional but recommended)</label>
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="photoInput" accept="image/*"/>
+          <div class="upload-icon">📷</div>
+          <p><strong>Click to upload</strong> or drag &amp; drop</p>
+          <p style="margin-top:4px;font-size:0.78rem">JPG, PNG, WEBP — max 5MB</p>
+        </div>
+        <div class="img-preview-wrap" id="previewWrap" style="display:none">
+          <img id="imgPreview" src="" alt="Preview"/>
+          <button type="button" class="img-remove" onclick="removeImage()">✕</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">
+        🚀 Submit Report
+      </button>
+    </form>
+  </div>
+</div>
+
+<footer>© 2025 FindIt Campus Portal &nbsp;·&nbsp; Built with Spring Boot &amp; MongoDB</footer>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const t = params.get('type');
+  if (t) document.getElementById('type').value = t;
+
+  // Drag & drop highlight
+  const zone = document.getElementById('uploadZone');
+  zone.addEventListener('dragover',  e => { e.preventDefault(); zone.classList.add('drag-over'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    zone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) handleImageFile(file);
+  });
+
+  document.getElementById('photoInput').addEventListener('change', e => {
+    if (e.target.files[0]) handleImageFile(e.target.files[0]);
+  });
+
+  function handleImageFile(file) {
+    if (file.size > 5 * 1024 * 1024) { toast('Image must be under 5MB'); return; }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      document.getElementById('imgPreview').src = ev.target.result;
+      document.getElementById('previewWrap').style.display = 'inline-block';
+      document.getElementById('uploadZone').style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function removeImage() {
+    document.getElementById('imgPreview').src = '';
+    document.getElementById('previewWrap').style.display = 'none';
+    document.getElementById('uploadZone').style.display = 'block';
+    document.getElementById('photoInput').value = '';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lost & Found Portal</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="logo-icon">🔍</div>
+    FindIt Portal
+  </a>
+  <ul>
+    <li><a href="index.html" class="active">Browse</a></li>
+    <li><a href="report.html">Report Item</a></li>
+    <li><a href="analytics.html">Analytics</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">🎓 Campus Lost &amp; Found System</div>
+  <h1>Find What's Lost,<br/>Return What's Found</h1>
+  <p>A centralized platform to report, search, and recover lost belongings across campus.</p>
+  <div class="hero-btns">
+    <a href="report.html?type=Lost" class="btn btn-primary">📢 Report Lost Item</a>
+    <a href="report.html?type=Found" class="btn btn-outline">🎁 Post Found Item</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num" id="heroTotal">–</div><div class="lbl">Total Items</div></div>
+    <div class="hero-stat"><div class="num" id="heroLost" style="color:#ff6584">–</div><div class="lbl">Lost</div></div>
+    <div class="hero-stat"><div class="num" id="heroFound" style="color:#43e97b">–</div><div class="lbl">Found</div></div>
+    <div class="hero-stat"><div class="num" id="heroResolved" style="color:#4facfe">–</div><div class="lbl">Resolved</div></div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="filter-bar">
+    <input id="searchInput" type="text" placeholder="🔎  Search by title or location..."/>
+    <select id="typeFilter">
+      <option value="">All Types</option>
+      <option value="Lost">Lost</option>
+      <option value="Found">Found</option>
+    </select>
+    <select id="statusFilter">
+      <option value="">All Status</option>
+      <option value="Active">Active</option>
+      <option value="Resolved">Resolved</option>
+    </select>
+    <button class="btn btn-primary btn-sm" onclick="loadItems()">Search</button>
+  </div>
+
+  <div class="section-title">
+    <h2>All Items</h2>
+    <span id="itemCount" style="color:var(--text-muted);font-size:0.85rem"></span>
+  </div>
+
+  <div id="itemGrid" class="grid">
+    <div class="empty"><div class="empty-icon">⏳</div><p>Loading items...</p></div>
+  </div>
+</div>
+
+<!-- Contact Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <h3 id="modalTitle">Item Details</h3>
+    <img id="modalImg" src="" alt="" style="display:none"/>
+    <p id="modalDesc"></p>
+    <p id="modalLoc"></p>
+    <p id="modalContact"></p>
+    <p id="modalDate"></p>
+  </div>
+</div>
+
+<footer>© 2025 FindIt Campus Portal &nbsp;·&nbsp; Built with Spring Boot &amp; MongoDB</footer>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

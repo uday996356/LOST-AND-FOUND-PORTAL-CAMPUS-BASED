@@ -1,0 +1,4 @@
+com\campus\lostandfound\model\Item.class
+com\campus\lostandfound\repository\ItemRepository.class
+com\campus\lostandfound\LostFoundApplication.class
+com\campus\lostandfound\controller\ItemController.class
